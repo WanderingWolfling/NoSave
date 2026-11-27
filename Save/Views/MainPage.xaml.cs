@@ -10,9 +10,12 @@ namespace NoSave.Views
     {
         private readonly MainPageVM _vm;
 
-        public MainPage(IFirewallService firewallService, FirewallModel firewallModel)
+        public MainPage(
+            IFirewallService firewallService,
+            FirewallModel firewallModel,
+            IRadminSyncService sync)
         {
-            _vm = new MainPageVM(firewallService, firewallModel);
+            _vm = new MainPageVM(firewallService, firewallModel, sync);
             DataContext = _vm;
             InitializeComponent();
         }

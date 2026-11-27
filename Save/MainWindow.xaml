@@ -83,6 +83,16 @@
                    Padding="0,1,0,0"
                    IsHitTestVisible="False"
                    Visibility="Hidden" />
+            <TextBlock Text="{Binding SyncStatusText}"
+                       ToolTip="{Binding SyncStatusToolTip}"
+                       Foreground="{Binding SyncStatusBrush}"
+                       Visibility="{Binding SyncStatusVisibility}"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       Margin="22,0,0,0"
+                       FontFamily="Consolas"
+                       FontSize="8"
+                       ToolTipService.InitialShowDelay="400" />
         </Grid>
         <Frame x:Name="MainFrame"
                VerticalAlignment="Bottom"

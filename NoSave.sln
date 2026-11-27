@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoSave", "NoSave\NoSave.csproj", "{44FB184C-F414-4F26-BA82-F8B0FB19AB17}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoSave", "Save\NoSave.csproj", "{44FB184C-F414-4F26-BA82-F8B0FB19AB17}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

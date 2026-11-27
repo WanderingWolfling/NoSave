@@ -87,6 +87,8 @@
     <Compile Include="Services\GlobalHotkeyService.cs" />
     <Compile Include="Services\Interfaces\IFirewallService.cs" />
     <Compile Include="Services\Interfaces\IGlobalHotkeyService.cs" />
+    <Compile Include="Services\Interfaces\IRadminSyncService.cs" />
+    <Compile Include="Services\RadminSyncService.cs" />
     <Compile Include="Services\Localization\AppLanguage.cs" />
     <Compile Include="Services\Localization\LocalizationService.cs" />
     <Compile Include="ViewModels\MainPageVM.cs" />

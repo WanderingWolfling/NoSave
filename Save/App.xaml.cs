@@ -13,6 +13,7 @@ namespace NoSave
 
         private IFirewallService _firewallService;
         private FirewallModel _firewallModel;
+        private IRadminSyncService _syncService;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -52,12 +53,22 @@ namespace NoSave
                 return;
             }
 
-            MainWindow mainWindow = new MainWindow(_firewallService, _firewallModel)
+            _syncService = RadminSyncService.TryStart();
+
+            MainWindow mainWindow = new MainWindow(_firewallService, _firewallModel, _syncService)
             {
                 Left = 10,
                 Top = 10
             };
             mainWindow.Show();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            if (_syncService != null)
+                _syncService.Dispose();
+
+            base.OnExit(e);
         }
 
         private void CloseOtherInstances()

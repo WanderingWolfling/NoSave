@@ -219,4 +219,76 @@ Close NoSave anyway?</value>
   <data name="ServersBlockedCloseWarningTitle_Uk" xml:space="preserve">
     <value>Сервери заблоковані</value>
   </data>
+  <data name="SyncRadminMissing_En" xml:space="preserve">
+    <value>Radmin VPN is not connected. Join the network and leave NoSave open.</value>
+  </data>
+  <data name="SyncRadminMissing_Ru" xml:space="preserve">
+    <value>Radmin VPN не подключён. Зайдите в сеть — NoSave подхватит её сам.</value>
+  </data>
+  <data name="SyncRadminMissing_Uk" xml:space="preserve">
+    <value>Radmin VPN не підключено. Зайдіть у мережу — NoSave підхопить її сам.</value>
+  </data>
+  <data name="SyncPlayers_En" xml:space="preserve">
+    <value>Radmin {0} · {1}/4. Use the same room in sync.txt on every PC. If the count stays low, add peers= with the other Radmin addresses.</value>
+  </data>
+  <data name="SyncPlayers_Ru" xml:space="preserve">
+    <value>Radmin {0} · {1}/4. У всех один и тот же room в sync.txt. Если счётчик не растёт — допишите peers= с адресами Radmin остальных.</value>
+  </data>
+  <data name="SyncPlayers_Uk" xml:space="preserve">
+    <value>Radmin {0} · {1}/4. У всіх однаковий room у sync.txt. Якщо лічильник не росте — допишіть peers= з адресами Radmin інших.</value>
+  </data>
+  <data name="SyncStillAlone_En" xml:space="preserve">
+    <value>Only this computer is connected.
+Your Radmin address: {0}
+Waiting for: {1}
+
+On the other PC, room must be the same and peers must contain {0}.</value>
+  </data>
+  <data name="SyncStillAlone_Ru" xml:space="preserve">
+    <value>Пока на связи только этот компьютер.
+Ваш адрес Radmin: {0}
+Жду: {1}
+
+На втором ПК room должен быть таким же, а в peers должен быть адрес {0}.</value>
+  </data>
+  <data name="SyncStillAlone_Uk" xml:space="preserve">
+    <value>Поки на зв'язку лише цей комп'ютер.
+Ваша адреса Radmin: {0}
+Чекаю: {1}
+
+На другому ПК room має бути таким самим, а в peers має бути адреса {0}.</value>
+  </data>
+  <data name="SyncOwnAddress_En" xml:space="preserve">
+    <value>peers contains your own Radmin address {0}.
+Replace it with the other computer's address and restart NoSave.</value>
+  </data>
+  <data name="SyncOwnAddress_Ru" xml:space="preserve">
+    <value>В peers указан ваш собственный адрес Radmin {0}.
+Замените его на адрес второго компьютера и перезапустите NoSave.</value>
+  </data>
+  <data name="SyncOwnAddress_Uk" xml:space="preserve">
+    <value>У peers вказана ваша власна адреса Radmin {0}.
+Замініть її на адресу другого комп'ютера і перезапустіть NoSave.</value>
+  </data>
+  <data name="SyncWaitNobody_En" xml:space="preserve">
+    <value>anyone on the Radmin network with the same room</value>
+  </data>
+  <data name="SyncWaitNobody_Ru" xml:space="preserve">
+    <value>любого в сети Radmin с тем же room</value>
+  </data>
+  <data name="SyncWaitNobody_Uk" xml:space="preserve">
+    <value>будь-кого в мережі Radmin з тим самим room</value>
+  </data>
+  <data name="SyncPortFailed_En" xml:space="preserve">
+    <value>Radmin is available ({0}), but the sync port did not open.
+{1}</value>
+  </data>
+  <data name="SyncPortFailed_Ru" xml:space="preserve">
+    <value>Radmin найден ({0}), но порт синхрона не открылся.
+{1}</value>
+  </data>
+  <data name="SyncPortFailed_Uk" xml:space="preserve">
+    <value>Radmin знайдено ({0}), але порт синхрону не відкрився.
+{1}</value>
+  </data>
 </root>

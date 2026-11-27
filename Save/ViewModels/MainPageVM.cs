@@ -18,7 +18,9 @@ namespace NoSave.ViewModels
         private readonly FirewallModel _firewallModel;
 
         private readonly IGlobalHotkeyService _hotkeyService;
+        private readonly IRadminSyncService _sync;
         private bool _isHotkeyRegistered;
+        private bool? _pendingRemote;
 
         private string _ruleName = "NoSave";
         private string _remoteIP = "192.81.241.171";
@@ -42,10 +44,17 @@ namespace NoSave.ViewModels
 
         public ICommand ToggleRuleCommand { get; }
 
-        public MainPageVM(IFirewallService firewallService, FirewallModel firewallModel)
+        public MainPageVM(
+            IFirewallService firewallService,
+            FirewallModel firewallModel,
+            IRadminSyncService sync)
         {
             _firewallService = firewallService;
             _firewallModel = firewallModel;
+            _sync = sync;
+
+            if (_sync != null)
+                _sync.StateReceived += OnRemoteStateReceived;
 
             _firewallModel.PropertyChanged += OnFirewallModelPropertyChanged;
 
@@ -97,26 +106,63 @@ namespace NoSave.ViewModels
 
         private async Task ToggleRule()
         {
-            if(IsBusy)
+            if (IsBusy)
+                return;
+
+            await SetRuleAsync(!_firewallModel.IsRuleActive, publish: true);
+        }
+
+        private void OnRemoteStateReceived(bool ruleActive)
+        {
+            var dispatcher = Application.Current != null ? Application.Current.Dispatcher : null;
+            if (dispatcher == null || dispatcher.CheckAccess())
+            {
+                ApplyRemoteState(ruleActive);
+                return;
+            }
+
+            dispatcher.BeginInvoke(new Action(() => ApplyRemoteState(ruleActive)));
+        }
+
+        private async void ApplyRemoteState(bool ruleActive)
+        {
+            try
+            {
+                if (IsBusy)
+                {
+                    _pendingRemote = ruleActive;
+                    return;
+                }
+
+                if (_firewallModel.IsRuleActive == ruleActive)
+                    return;
+
+                await SetRuleAsync(ruleActive, publish: false);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+        }
+
+        private async Task SetRuleAsync(bool enableRule, bool publish)
+        {
+            if (IsBusy || _firewallModel.IsRuleActive == enableRule)
                 return;
 
             IsBusy = true;
             (ToggleRuleCommand as RelayCommand)?.RaiseCanExecuteChanged();
-            Debug.WriteLine("Toggle");
+            Debug.WriteLine(publish ? "Toggle" : "Remote sync");
+
             try
             {
                 await Task.Run(() =>
                 {
-                    if (_firewallModel.IsRuleActive)
-                    {
-                        _firewallService.RemoveRule(_ruleName);
-                    }
-                    else
-                    {
+                    if (enableRule)
                         _firewallService.AddRule(_ruleName, _remoteIP);
-                    }
+                    else
+                        _firewallService.RemoveRule(_ruleName);
                 });
-                
             }
             catch (Exception ex)
             {
@@ -127,7 +173,24 @@ namespace NoSave.ViewModels
                 IsBusy = false;
                 _firewallModel.UpdateStatus();
                 (ToggleRuleCommand as RelayCommand)?.RaiseCanExecuteChanged();
+
+                bool newerRemotePending = _pendingRemote.HasValue && _pendingRemote.Value != enableRule;
+                if (publish
+                    && _sync != null
+                    && !newerRemotePending
+                    && _firewallModel.IsRuleActive == enableRule)
+                {
+                    _sync.Publish(enableRule);
+                }
             }
+
+            if (!_pendingRemote.HasValue)
+                return;
+
+            bool pending = _pendingRemote.Value;
+            _pendingRemote = null;
+            if (_firewallModel.IsRuleActive != pending)
+                await SetRuleAsync(pending, publish: false);
         }
 
         private void OnHotkeyPressed()
@@ -156,6 +219,9 @@ namespace NoSave.ViewModels
 
         public void Dispose()
         {
+            if (_sync != null)
+                _sync.StateReceived -= OnRemoteStateReceived;
+
             if (!_isHotkeyRegistered)
                 return;
 
